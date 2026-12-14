@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页笺 · 阅读设置</title>
+  <link rel="stylesheet" href="options.css">
+  <script defer src="ai.js"></script>
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <main>
+    <header><img src="48.png" width="42" height="42" alt=""><strong>页笺</strong><span>Pixiv 小说助手</span></header>
+    <h1>阅读设置</h1>
+    <p>打开小说时显示本页梗概。切换到「整篇总结」可查看同一篇作品的全部分页。</p>
+    <form autocomplete="off">
+      <fieldset>
+        <legend>选择概括方式</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="offline" checked><b>原文摘读</b><small>本机提取关键句，不翻译</small></label>
+          <label><input type="radio" name="mode" value="ollama"><b>本机 AI</b><small>通过 Ollama 生成中文梗概</small></label>
+          <label><input type="radio" name="mode" value="custom"><b>自选 AI 接口</b><small>兼容 Chat Completions</small></label>
+        </div>
+      </fieldset>
+      <div id="offline" class="info">无需密钥，不把正文发送给 AI。自动选取开头、发展和结尾的代表句，保留原文语言。要用中文复述剧情，请选择一种 AI 模式。</div>
+      <div id="ai" hidden>
+        <div id="localHelp" class="info">
+          先在本机安装并运行 Ollama，然后在终端执行 <code>ollama pull qwen2.5:3b</code>，或填入已有的模型名。无需密钥。
+          <details><summary>遇到 403 拒绝访问？</summary>在 Windows 用户环境变量中把 <code>OLLAMA_ORIGINS</code> 设为 <code id="origin"></code>，完全退出再重启 Ollama。已有其他来源时用英文逗号追加。</details>
+        </div>
+        <label class="line">接口地址<input id="url" type="url" spellcheck="false" placeholder="https://示例域名/v1/chat/completions"></label>
+        <label class="line">模型名称<input id="model" type="text" spellcheck="false" placeholder="填写服务商提供的模型 ID"></label>
+        <label class="line" id="credentials">API 密钥（若需要）<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="仅保存在此浏览器的扩展本地存储中"></label>
+        <label class="check"><input id="auto" type="checkbox" checked>打开小说时，同时自动总结整篇</label>
+        <p>本页将在翻页后自动更新。取消勾选则只在点击「整篇总结」时处理全文，适合避开剧透或节省额度。</p>
+        <p class="warning" id="privacy"></p>
+      </div>
+      <footer><button id="save" type="submit">保存设置</button><button type="button" id="test" hidden>测试连接</button><span role="status" id="message"></span></footer>
+    </form>
+    <p class="foot">仅在 Pixiv 小说作品页显示。切换回原文摘读并保存，将清除已保存的接口和密钥。</p>
+  </main>
+</body>
+</html>

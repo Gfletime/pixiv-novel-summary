@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "页笺 · Pixiv 小说梗概",
+  "version": "1.0.0",
+  "description": "在 Pixiv 小说阅读页自动提取本页和整篇关键句，可接入本机或自选 AI 生成简体中文梗概。",
+  "icons": {"16":"16.png", "48":"48.png", "128":"128.png"},
+  "action": {"default_title": "页笺 · 打开设置"},
+  "options_page": "options.html",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.pixiv.net/*"],
+  "optional_host_permissions": ["https://*/*", "http://127.0.0.1/*", "http://localhost/*"],
+  "background": {"service_worker":"worker.js"},
+  "content_scripts": [{
+    "matches": ["https://www.pixiv.net/*"],
+    "js": ["novel.js", "panel.js", "reader.js"],
+    "run_at": "document_idle"
+  }]
+}

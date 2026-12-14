@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f4">
+  <meta name="description" content="页笺是为 360 极速浏览器制作的 Pixiv 小说阅读扩展。自动跟随分页，在本机摘取关键句，或按需接入 AI 生成本页和整篇中文梗概。">
+  <title>页笺 · Pixiv 小说梗概｜360 极速浏览器扩展</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="38" height="38">页笺</a>
+    <nav aria-label="主导航"><a href="#install">安装指南</a><a href="#faq">常见问题</a><a class="github" href="https://github.com/Gfletime/pixiv-novel-summary">GitHub ↗</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="intro">
+        <div class="kicker"><i></i>Pixiv 小说助手<span>/</span>360 极速浏览器</div>
+        <h1 id="title">读到哪一页，<br><em>梗概</em>就跟到哪。</h1>
+        <p>默认在本机摘取原文关键句。接入 AI 后，还能用简体中文概括当前页或整篇故事。</p>
+        <div class="buttons">
+          <a class="download" href="https://github.com/Gfletime/pixiv-novel-summary/releases/download/v1.0.0/Pixiv-Summary-360-v1.0.0.zip">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载扩展 <span>ZIP</span>
+          </a>
+          <a class="guide" href="#install">如何安装 <span>↓</span></a>
+        </div>
+        <div class="meta"><a href="https://github.com/Gfletime/pixiv-novel-summary/releases/tag/v1.0.0">v1.0.0</a> · Windows · 默认模式无需密钥</div>
+      </div>
+      <div class="demo" role="group" aria-label="翻页演示：自编小说《海岸来信》">
+        <article class="paper">
+          <img class="art" src="assets/coast.svg" alt="" width="600" height="216">
+          <div class="passage">
+            <h2>海岸来信</h2>
+            <p id="story">暴雨过后，小满发现一艘搁浅的木船。船舱里藏着一封信，字迹属于十年前离开小岛的父亲。她决定沿着信中的路线去找他。</p>
+            <div class="pager"><button id="prev" aria-label="上一页" disabled>←</button><span id="num">1 / 2</span><button id="next" aria-label="下一页">→</button></div>
+          </div>
+        </article>
+        <section class="panel" aria-label="页笺示例浮窗">
+          <div class="mini"><img src="assets/icon.png" alt="" width="29" height="29">页笺<small>互动示例</small></div>
+          <div class="tabs"><button id="current" aria-pressed="true">本页梗概</button><button id="whole" aria-pressed="false">整篇总结</button></div>
+          <div aria-live="polite" aria-atomic="true">
+            <b id="scope">第 1 / 2 页</b>
+            <p id="summary">小满从一艘搁浅的木船里找到父亲留下的信，决定循着线索寻找失踪十年的父亲。</p>
+          </div>
+          <div class="demoNote">预写的 AI 效果示例，不调用模型</div>
+        </section>
+        <a class="screenshot" href="assets/reader.png">查看原文摘读截图 ↗</a>
+      </div>
+    </section>
+    <section class="install" id="install" aria-labelledby="setup">
+      <div class="wrap">
+        <div class="heading"><h2 id="setup">三步装好页笺</h2><a href="https://github.com/Gfletime/pixiv-novel-summary/blob/main/INSTALL.md">详细图文指南 ↗</a></div>
+        <ol>
+          <li><span>01</span><h3>解压安装包</h3><p>将 ZIP 完整解压到固定位置。安装后请保留这个文件夹，浏览器需要从这里加载扩展。</p></li>
+          <li><span>02</span><h3>打开扩展管理</h3><p>在 360 极速浏览器地址栏输入下方地址，开启右上角的「开发者模式」。</p><div class="address"><code>chrome://extensions/</code><button id="copy" aria-live="polite">复制</button></div></li>
+          <li><span>03</span><h3>选择扩展目录</h3><p>点「加载已解压的扩展程序」，选择含 <code>manifest.json</code> 的 <code>pixiv-summary</code> 文件夹。刷新小说页即可。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="faq wrap" id="faq" aria-labelledby="questions">
+      <div><h2 id="questions">常见问题</h2><a href="https://github.com/Gfletime/pixiv-novel-summary/issues/new/choose">反馈使用问题 ↗</a></div>
+      <div class="qa">
+        <details open><summary>如何把日文小说概括成中文？</summary><p>默认模式只摘原文。点浮窗齿轮，选择「本机 AI」或「自选 AI 接口」，测试连接后保存。本机模式需要另装 Ollama 和本地模型，例如 <code>ollama pull qwen2.5:3b</code>。自选接口应兼容 Chat Completions，服务商可能收费。</p><a href="assets/settings.png">查看设置截图 ↗</a></details>
+        <details><summary>能不能只看当前页，避免剧透？</summary><p>可以。启用 AI 前取消「打开小说时，同时自动总结整篇」，之后只在点击「整篇总结」时处理全文。整篇仅指当前作品的全部分页，不包含同系列其他作品。</p></details>
+        <details><summary>我的小说内容会被发给谁？</summary><p>默认只从 Pixiv 读取作品，不发送给 AI。开启 AI 后，正文或分段摘要会发给你选择的服务。密钥在浏览器本机存储中未经加密，切换回原文摘读并保存即可清除。仅收起浮窗不会停用 AI。</p></details>
+        <details><summary>没有浮窗，或者页码没有跟着变化？</summary><p>确认使用极速模式、扩展已启用且正文可正常阅读。加载扩展后要刷新小说作品页。页码以作者的 Pixiv 分页为准，不是屏幕滚动距离。识别不准时可点浮窗页码手动选择。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>页笺 · 独立制作的非官方扩展，与 Pixiv、360 无隶属关系。</span><a href="https://github.com/Gfletime/pixiv-novel-summary">查看源码 ↗</a></footer>
+</body>
+</html>

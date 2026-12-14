@@ -1,0 +1,20 @@
+# Generated downloads and local screenshot originals
+*.zip
+/preview.png
+/settings.png
+node_modules/
+__pycache__/
+*.pyc
+# Local environment and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.crx
+*.log
+*.local.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
