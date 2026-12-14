@@ -31,11 +31,23 @@
         <label class="line">接口地址<input id="url" type="url" spellcheck="false" placeholder="https://示例域名/v1/chat/completions"></label>
         <label class="line">模型名称<input id="model" type="text" spellcheck="false" placeholder="填写服务商提供的模型 ID"></label>
         <label class="line" id="credentials">API 密钥（若需要）<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="仅保存在此浏览器的扩展本地存储中"></label>
+        <fieldset id="limits">
+          <legend>输出上限（tokens）</legend>
+          <div class="limitRow">
+            <label class="line">首次请求<input type="number" step="1" id="maxTokens" inputmode="numeric" aria-describedby="limitHelp"></label>
+            <label class="line">重试请求<input type="number" step="1" id="retryTokens" inputmode="numeric" aria-describedby="limitHelp"></label>
+          </div>
+          <div class="limitActions">
+            <label class="check"><input id="autoRetry" type="checkbox" checked>允许自动重试一次</label>
+            <button type="button" id="resetLimits">恢复模型默认值</button>
+          </div>
+          <p id="limitHelp"></p>
+        </fieldset>
         <label class="check"><input id="auto" type="checkbox" checked>打开小说时，同时自动总结整篇</label>
         <p>本页将在翻页后自动更新。取消勾选则只在点击「整篇总结」时处理全文，适合避开剧透或节省额度。</p>
         <p class="warning" id="privacy"></p>
       </div>
-      <footer><button id="save" type="submit">保存设置</button><button type="button" id="test" hidden>测试连接</button><span role="status" id="message"></span></footer>
+      <footer><button id="save" type="submit">保存设置</button><button type="button" id="test" hidden>测试总结</button><span role="status" id="message"></span></footer>
     </form>
     <p class="foot">仅在 Pixiv 小说作品页显示。切换回原文摘读并保存，将清除已保存的接口和密钥。</p>
   </main>

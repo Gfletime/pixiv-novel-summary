@@ -64,7 +64,7 @@ chrome.runtime.onConnect.addListener(port => {
       if (!config?.url) throw Error('请先启用 AI。');
       if (typeof msg.text !== 'string' || !msg.text.trim() || !['page','whole'].includes(msg.kind)) throw Error('正文为空。');
       const result = await AI.summarize(msg.text, msg.kind,
-        (text, kind) => AI.ask(config, text, kind, controller.signal),
+        (text, kind) => AI.ask(config, text, kind, controller.signal, progress => send({progress})),
         progress => send({progress}));
       send({result});
     } catch (err) {

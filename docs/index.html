@@ -22,12 +22,12 @@
         <h1 id="title">读到哪一页，<br><em>梗概</em>就跟到哪。</h1>
         <p>默认在本机摘取原文关键句。接入 AI 后，还能用简体中文概括当前页或整篇故事。</p>
         <div class="buttons">
-          <a class="download" href="https://github.com/Gfletime/pixiv-novel-summary/releases/download/v1.0.0/Pixiv-Summary-360-v1.0.0.zip">
+          <a class="download" href="https://github.com/Gfletime/pixiv-novel-summary/releases/download/v1.0.2/Pixiv-Summary-360-v1.0.2.zip">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载扩展 <span>ZIP</span>
           </a>
           <a class="guide" href="#install">如何安装 <span>↓</span></a>
         </div>
-        <div class="meta"><a href="https://github.com/Gfletime/pixiv-novel-summary/releases/tag/v1.0.0">v1.0.0</a> · Windows · 默认模式无需密钥</div>
+        <div class="meta"><a href="https://github.com/Gfletime/pixiv-novel-summary/releases/tag/v1.0.2">v1.0.2</a> · Windows · 默认模式无需密钥</div>
       </div>
       <div class="demo" role="group" aria-label="翻页演示：自编小说《海岸来信》">
         <article class="paper">
@@ -63,7 +63,8 @@
     <section class="faq wrap" id="faq" aria-labelledby="questions">
       <div><h2 id="questions">常见问题</h2><a href="https://github.com/Gfletime/pixiv-novel-summary/issues/new/choose">反馈使用问题 ↗</a></div>
       <div class="qa">
-        <details open><summary>如何把日文小说概括成中文？</summary><p>默认模式只摘原文。点浮窗齿轮，选择「本机 AI」或「自选 AI 接口」，测试连接后保存。本机模式需要另装 Ollama 和本地模型，例如 <code>ollama pull qwen2.5:3b</code>。自选接口应兼容 Chat Completions，服务商可能收费。</p><a href="assets/settings.png">查看设置截图 ↗</a></details>
+        <details open><summary>如何把日文小说概括成中文？</summary><p>默认模式只摘原文。点浮窗齿轮，选择「本机 AI」或「自选 AI 接口」，点「测试总结」，确认自编故事的梗概正常后保存。本机模式需要另装 Ollama 和本地模型，例如 <code>ollama pull qwen2.5:3b</code>。自选接口应兼容 Chat Completions，服务商可能收费。</p><a href="assets/settings.png">查看设置截图 ↗</a></details>
+        <details><summary>输出被截断，怎么调高上限？</summary><p>在 AI 设置的「输出上限（tokens）」中调高「首次请求」并保存。只填首次值时，重试默认翻倍，最高不超过输入框提示的范围。两个框都留空则使用模型默认值。想节省用量可关闭「允许自动重试一次」。服务商也可能另设上限。</p></details>
         <details><summary>能不能只看当前页，避免剧透？</summary><p>可以。启用 AI 前取消「打开小说时，同时自动总结整篇」，之后只在点击「整篇总结」时处理全文。整篇仅指当前作品的全部分页，不包含同系列其他作品。</p></details>
         <details><summary>我的小说内容会被发给谁？</summary><p>默认只从 Pixiv 读取作品，不发送给 AI。开启 AI 后，正文或分段摘要会发给你选择的服务。密钥在浏览器本机存储中未经加密，切换回原文摘读并保存即可清除。仅收起浮窗不会停用 AI。</p></details>
         <details><summary>没有浮窗，或者页码没有跟着变化？</summary><p>确认使用极速模式、扩展已启用且正文可正常阅读。加载扩展后要刷新小说作品页。页码以作者的 Pixiv 分页为准，不是屏幕滚动距离。识别不准时可点浮窗页码手动选择。</p></details>

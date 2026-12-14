@@ -37,3 +37,16 @@ button:disabled{opacity:.55;cursor:wait}
 summary {cursor:pointer;color:var(--accent)}
 code {color:#224d47;background:#e1eee9;border-radius:4px;padding:2px 5px;user-select:all}
 @media(max-width:620px){.choices {grid-template-columns:1fr}.choices label{padding:10px 13px}small{display:inline;margin-left:10px}}
+
+#limits {margin:22px 0 19px;border:1px solid var(--line);border-radius:14px;padding:0 16px 14px}
+#limits legend {font-size:14px;padding:0 6px;margin:0 0 0 -6px}
+.limitRow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.limitRow .line {margin-top:9px;font-size:13px}
+.limitRow input {font-size:15px;font-variant-numeric:tabular-nums}
+.limitRow input::placeholder {color:#55746f;font-weight:400}
+.limitRow input:disabled {background:#edf2ef;opacity:.55}
+.limitActions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}
+.limitActions .check {margin:0;font-size:13px}
+#resetLimits {font-size:13px;padding:5px 10px}
+#limitHelp {font-size:13px;margin:6px 0 0}
+#limitHelp.error {color:#a33b2f}

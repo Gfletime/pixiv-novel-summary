@@ -4,7 +4,7 @@
   <p>在 Pixiv 阅读时，看这一页发生了什么，也能一键回顾整篇故事。</p>
   <p><b>360 极速浏览器</b> · Windows · Manifest V3 · 默认本机摘读 · 可选中文 AI 梗概</p>
   <p>
-    <a href="https://github.com/Gfletime/pixiv-novel-summary/releases/download/v1.0.0/Pixiv-Summary-360-v1.0.0.zip"><strong>下载 v1.0.0 安装包</strong></a>　·　
+    <a href="https://github.com/Gfletime/pixiv-novel-summary/releases/download/v1.0.2/Pixiv-Summary-360-v1.0.2.zip"><strong>下载 v1.0.2 安装包</strong></a>　·　
     <a href="https://gfletime.github.io/pixiv-novel-summary/">试试翻页</a>　·　
     <a href="INSTALL.md">详细指南</a>　·　
     <a href="https://github.com/Gfletime/pixiv-novel-summary/issues/new/choose">反馈问题</a>
@@ -17,7 +17,7 @@
 
 ## 三步安装
 
-1. 下载上方 ZIP，解压到一个以后不会移动的文件夹。也可以从 [Releases](https://github.com/Gfletime/pixiv-novel-summary/releases/latest) 下载 `Pixiv-Summary-360-v1.0.0.zip`。
+1. 下载上方 ZIP，解压到一个以后不会移动的文件夹。也可以从 [Releases](https://github.com/Gfletime/pixiv-novel-summary/releases/latest) 下载 `Pixiv-Summary-360-v1.0.2.zip`。
 2. 在 360 极速浏览器地址栏打开 `chrome://extensions/`，开启右上角的**开发者模式**，选择**加载已解压的扩展程序**。
 3. 选中 **`pixiv-summary`** 文件夹（第一层就有 `manifest.json`）。用极速模式打开或刷新一篇 Pixiv 小说，在右侧找到「页笺」。
 
@@ -40,12 +40,14 @@
 | 本机 AI | 简体中文剧情梗概 | 运行 [Ollama](https://ollama.com/download/windows) 并下载本地对话模型，如 `ollama pull qwen2.5:3b` |
 | 自选 AI 接口 | 简体中文剧情梗概 | 兼容 Chat Completions 的地址、模型 ID 和可选密钥，服务商可能收费 |
 
-点击浮窗齿轮选择模式。对于 AI 模式，先点「测试连接」，确认授权的域名，再点「保存设置」。长文会分段概括后合并，可能产生多次调用。AI 可能误读细节，请以原文为准。
+点浮窗齿轮，选择一种 AI 模式，点击「测试总结」并确认授权域名。扩展会用一段自编故事生成示例梗概，不会拿你正在读的小说测试。确认结果后点「保存设置」。AI 可能误读细节，请以原文为准。
+
+**输出被截断？** 在「输出上限（tokens）」中分别填写首次和重试上限，或留空采用模型默认值。`gemini-4-hydrogen` 默认首次 8192、重试 16384。长文会分段概括后合并，每段分别计量；想减少重复调用，可关闭「允许自动重试一次」。[查看上限范围和示例](INSTALL.md)
 
 <details>
-<summary>查看本机 AI 设置截图</summary>
+<summary>查看 AI 输出上限设置截图</summary>
 
-![本机 AI 设置，包括模型名称、连接测试和整篇自动总结选项](docs/assets/settings.png)
+![自选 AI 接口设置，包括首次和重试输出上限、自动重试开关及测试总结按钮](docs/assets/settings.png)
 
 </details>
 
@@ -62,7 +64,7 @@
 
 ```powershell
 # Node.js 22：分页、标记清理、关键句、长文本与接口处理
-node --test tests/novel.test.cjs
+node --test tests/novel.test.cjs tests/ai.test.cjs
 
 # 可选：360 浏览器集成测试，使用临时配置和虚构小说
 npm install --no-save --package-lock=false playwright-core@1.59.1
